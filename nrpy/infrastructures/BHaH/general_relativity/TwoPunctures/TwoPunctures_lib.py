@@ -14,6 +14,7 @@ from nrpy.infrastructures.BHaH.general_relativity.TwoPunctures import (
     ID_persist_struct,
     Newton,
     TP_interp,
+    TP_save_ansorg,
     TP_solve,
     TP_utilities,
 )
@@ -31,3 +32,6 @@ def register_C_functions() -> None:
     TP_interp.register_CFunction_TP_Interp()
     TP_solve.register_CFunction_TP_solve()
     TP_utilities.register_CFunction_TP_utilities()
+
+    # AMSS_NCKU integration: save Ansorg.psid file
+    TP_save_ansorg.register_CFunction_save_ansorg_psid()

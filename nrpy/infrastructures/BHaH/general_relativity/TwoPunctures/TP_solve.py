@@ -180,6 +180,9 @@ def register_CFunction_TP_solve() -> None:
               par->center_offset[0] * par->par_P_plus[2] - par->par_b * par->par_P_plus[2] + par->par_S_minus[1] + par->par_S_plus[1];
     par->J3 = -(par->center_offset[1] * par->par_P_minus[0]) + par->center_offset[0] * par->par_P_minus[1] - par->par_b * par->par_P_minus[1] - par->center_offset[1] * par->par_P_plus[0] +
               par->center_offset[0] * par->par_P_plus[1] + par->par_b * par->par_P_plus[1] + par->par_S_minus[2] + par->par_S_plus[2];
+    
+    // AMSS_NCKU integration: Save Ansorg.psid file
+    save_ansorg_psid(par, "Ansorg.psid");
   }
 
   free_dvector(F, 0, ntotal - 1);
